@@ -9,6 +9,7 @@ class HSR_Shortcodes {
         add_shortcode('randevu_formu', array($this, 'booking_form'));
         add_shortcode('randevularim', array($this, 'my_appointments'));
         add_shortcode('admin_randevular', array($this, 'admin_appointments'));
+        add_shortcode('galeri', array($this, 'gallery'));
     }
     
     public function booking_form($atts) {
