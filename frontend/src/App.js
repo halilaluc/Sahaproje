@@ -7,6 +7,7 @@ import Dashboard from '@/pages/Dashboard';
 import BookingPage from '@/pages/BookingPage';
 import AdminPanel from '@/pages/AdminPanel';
 import GalleryPage from '@/pages/GalleryPage';
+import LiveCameraPage from '@/pages/LiveCameraPage';
 import { Toaster } from '@/components/ui/sonner';
 
 function App() {
