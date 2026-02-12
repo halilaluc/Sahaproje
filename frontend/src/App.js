@@ -50,6 +50,7 @@ function App() {
           <Route path="/dashboard" element={user ? <Dashboard user={user} onLogout={logout} /> : <Navigate to="/auth" />} />
           <Route path="/booking" element={user ? <BookingPage user={user} onLogout={logout} /> : <Navigate to="/auth" />} />
           <Route path="/gallery" element={user ? <GalleryPage user={user} onLogout={logout} /> : <Navigate to="/auth" />} />
+          <Route path="/live-camera" element={user ? <LiveCameraPage user={user} onLogout={logout} /> : <Navigate to="/auth" />} />
           <Route path="/admin" element={user && user.role === 'admin' ? <AdminPanel user={user} onLogout={logout} /> : <Navigate to="/dashboard" />} />
         </Routes>
       </BrowserRouter>
