@@ -84,6 +84,7 @@ export default function App() {
               <>
                 <Stack.Screen name="Dashboard" component={DashboardScreen} />
                 <Stack.Screen name="Booking" component={BookingScreen} />
+                <Stack.Screen name="Gallery" component={GalleryScreen} />
                 {user.role === 'admin' && (
                   <Stack.Screen name="Admin" component={AdminScreen} />
                 )}
