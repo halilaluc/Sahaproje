@@ -137,6 +137,20 @@ const Dashboard = ({ user, onLogout }) => {
           </button>
         </div>
 
+        {/* Gallery Button */}
+        <button
+          onClick={() => navigate('/gallery')}
+          className="w-full bg-white rounded-2xl border border-slate-100 shadow-sm p-6 mb-12 hover:shadow-md transition-shadow duration-300 flex items-center gap-4"
+        >
+          <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+            <span className="text-2xl">📷</span>
+          </div>
+          <div className="text-left">
+            <p className="text-lg font-bold text-slate-900">Galeri</p>
+            <p className="text-sm text-slate-600">Halı saha fotoğraflarını görüntüle</p>
+          </div>
+        </button>
+
         {/* Upcoming Appointments */}
         {upcomingAppointments.length > 0 && (
           <div className="mb-12">
