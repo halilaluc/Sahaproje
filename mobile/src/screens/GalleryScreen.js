@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { View, StyleSheet, ScrollView, Image, TouchableOpacity, Modal, Dimensions, RefreshControl } from 'react-native';
-import { Appbar, Text } from 'react-native-paper';
+import { View, StyleSheet, ScrollView, Image, TouchableOpacity, Modal, Dimensions, RefreshControl, Alert, Linking } from 'react-native';
+import { Appbar, Text, Button } from 'react-native-paper';
 import axios from 'axios';
 
 const { width } = Dimensions.get('window');
@@ -8,12 +8,53 @@ const { width } = Dimensions.get('window');
 // WordPress REST API URL - değiştirin!
 const WORDPRESS_API = 'https://your-wordpress-site.com/wp-json/hsr/v1/gallery';
 
+// Demo fotoğraflar
+const demoImages = [
+  {
+    id: 1,
+    title: 'Halı Saha Genel Görünüm',
+    image_url: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=1200',
+    thumbnail_url: 'https://images.unsplash.com/photo-1574629810360-7efbbe195018?w=400'
+  },
+  {
+    id: 2,
+    title: 'Gece Aydınlatması',
+    image_url: 'https://images.unsplash.com/photo-1551958219-acbc608c6377?w=1200',
+    thumbnail_url: 'https://images.unsplash.com/photo-1551958219-acbc608c6377?w=400'
+  },
+  {
+    id: 3,
+    title: 'Maç Anı',
+    image_url: 'https://images.unsplash.com/photo-1589487391730-58f20eb2c308?w=1200',
+    thumbnail_url: 'https://images.unsplash.com/photo-1589487391730-58f20eb2c308?w=400'
+  },
+  {
+    id: 4,
+    title: 'Saha Detay',
+    image_url: 'https://images.unsplash.com/photo-1556817411-31f299e630c2?w=1200',
+    thumbnail_url: 'https://images.unsplash.com/photo-1556817411-31f299e630c2?w=400'
+  },
+  {
+    id: 5,
+    title: 'Tribün Görünümü',
+    image_url: 'https://images.unsplash.com/photo-1624880357913-a8539238245b?w=1200',
+    thumbnail_url: 'https://images.unsplash.com/photo-1624880357913-a8539238245b?w=400'
+  },
+  {
+    id: 6,
+    title: 'Soyunma Odası',
+    image_url: 'https://images.unsplash.com/photo-1526491109672-74740652b963?w=1200',
+    thumbnail_url: 'https://images.unsplash.com/photo-1526491109672-74740652b963?w=400'
+  }
+];
+
 const GalleryScreen = ({ navigation }) => {
   const [images, setImages] = useState([]);
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
   const [selectedImage, setSelectedImage] = useState(null);
   const [lightboxVisible, setLightboxVisible] = useState(false);
+  const [useDemo, setUseDemo] = useState(true);
 
   useEffect(() => {
     fetchGallery();
@@ -22,9 +63,15 @@ const GalleryScreen = ({ navigation }) => {
   const fetchGallery = async () => {
     try {
       const response = await axios.get(WORDPRESS_API);
-      setImages(response.data);
+      if (response.data && response.data.length > 0) {
+        setImages(response.data);
+        setUseDemo(false);
+      } else {
+        setImages(demoImages);
+      }
     } catch (error) {
-      console.error('Gallery fetch error:', error);
+      console.log('WordPress API kullanılamıyor, demo fotoğraflar gösteriliyor');
+      setImages(demoImages);
     } finally {
       setLoading(false);
       setRefreshing(false);
@@ -46,6 +93,17 @@ const GalleryScreen = ({ navigation }) => {
     setSelectedImage(null);
   };
 
+  const downloadImage = (imageUrl) => {
+    Alert.alert(
+      'Fotoğrafı İndir',
+      'Fotoğraf tarayıcınızda açılacak. Uzun basarak kaydedebilirsiniz.',
+      [
+        { text: 'İptal', style: 'cancel' },
+        { text: 'Aç', onPress: () => Linking.openURL(imageUrl) }
+      ]
+    );
+  };
+
   return (
     <View style={styles.container}>
       <Appbar.Header style={styles.header}>
@@ -57,15 +115,17 @@ const GalleryScreen = ({ navigation }) => {
         style={styles.content}
         refreshControl={<RefreshControl refreshing={refreshing} onRefresh={onRefresh} />}
       >
+        {useDemo && (
+          <View style={styles.demoNotice}>
+            <Text style={styles.demoText}>
+              ℹ️ Demo fotoğraflar gösteriliyor. WordPress kurulumundan sonra kendi fotoğraflarınız görünecek.
+            </Text>
+          </View>
+        )}
+
         {loading ? (
           <View style={styles.empty}>
             <Text style={styles.emptyText}>Fotoğraflar yükleniyor...</Text>
-          </View>
-        ) : images.length === 0 ? (
-          <View style={styles.empty}>
-            <Text style={styles.emptyIcon}>📷</Text>
-            <Text style={styles.emptyTitle}>Henüz fotoğraf eklenmemiş</Text>
-            <Text style={styles.emptyText}>Yakında eklenecek!</Text>
           </View>
         ) : (
           <View style={styles.grid}>
@@ -110,6 +170,14 @@ const GalleryScreen = ({ navigation }) => {
             <Text style={styles.lightboxCloseText}>✕</Text>
           </TouchableOpacity>
           
+          <TouchableOpacity
+            style={styles.downloadButton}
+            onPress={() => downloadImage(selectedImage?.image_url)}
+            activeOpacity={0.8}
+          >
+            <Text style={styles.downloadButtonText}>⬇ İndir</Text>
+          </TouchableOpacity>
+          
           {selectedImage && (
             <View style={styles.lightboxContent}>
               {selectedImage.title && (
@@ -120,11 +188,6 @@ const GalleryScreen = ({ navigation }) => {
                 style={styles.lightboxImage}
                 resizeMode="contain"
               />
-              {selectedImage.description && (
-                <Text style={styles.lightboxDescription} numberOfLines={3}>
-                  {selectedImage.description}
-                </Text>
-              )}
             </View>
           )}
         </View>
@@ -148,6 +211,18 @@ const styles = StyleSheet.create({
   content: {
     flex: 1,
     padding: 16,
+  },
+  demoNotice: {
+    backgroundColor: '#EFF6FF',
+    borderColor: '#BFDBFE',
+    borderWidth: 1,
+    borderRadius: 12,
+    padding: 12,
+    marginBottom: 16,
+  },
+  demoText: {
+    fontSize: 13,
+    color: '#1E40AF',
   },
   grid: {
     flexDirection: 'row',
@@ -183,16 +258,6 @@ const styles = StyleSheet.create({
     alignItems: 'center',
     paddingVertical: 80,
   },
-  emptyIcon: {
-    fontSize: 64,
-    marginBottom: 16,
-  },
-  emptyTitle: {
-    fontSize: 20,
-    fontWeight: 'bold',
-    color: '#0F172A',
-    marginBottom: 8,
-  },
   emptyText: {
     fontSize: 14,
     color: '#64748B',
@@ -216,6 +281,21 @@ const styles = StyleSheet.create({
     fontSize: 32,
     fontWeight: 'bold',
   },
+  downloadButton: {
+    position: 'absolute',
+    top: 40,
+    left: 20,
+    zIndex: 10,
+    backgroundColor: '#10B981',
+    paddingHorizontal: 16,
+    paddingVertical: 8,
+    borderRadius: 8,
+  },
+  downloadButtonText: {
+    color: 'white',
+    fontSize: 14,
+    fontWeight: 'bold',
+  },
   lightboxContent: {
     width: '90%',
     alignItems: 'center',
@@ -232,12 +312,8 @@ const styles = StyleSheet.create({
     height: '70%',
     borderRadius: 8,
   },
-  lightboxDescription: {
-    color: '#E2E8F0',
-    fontSize: 14,
-    marginTop: 16,
-    textAlign: 'center',
-  },
 });
+
+export default GalleryScreen;
 
 export default GalleryScreen;
