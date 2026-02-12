@@ -85,7 +85,20 @@ const DashboardScreen = ({ navigation }) => {
         <Card style={styles.actionCard} onPress={() => navigation.navigate('Gallery')}>
           <Card.Content style={styles.actionContent}>
             <Text style={styles.actionIcon}>📷</Text>
-            <Text style={styles.actionText}>Galeri</Text>
+            <View style={styles.actionTextContainer}>
+              <Text style={styles.actionText}>Galeri</Text>
+              <Text style={styles.actionSubtext}>Halı saha fotoğrafları</Text>
+            </View>
+          </Card.Content>
+        </Card>
+
+        <Card style={styles.actionCard} onPress={() => navigation.navigate('LiveCamera')}>
+          <Card.Content style={styles.actionContent}>
+            <Text style={styles.actionIcon}>📹</Text>
+            <View style={styles.actionTextContainer}>
+              <Text style={styles.actionText}>Canlı Kameralar</Text>
+              <Text style={styles.actionSubtext}>4 UNV kamera izle</Text>
+            </View>
           </Card.Content>
         </Card>
 
