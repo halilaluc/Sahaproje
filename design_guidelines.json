@@ -1,0 +1,141 @@
+{
+  "identity": {
+    "persona": "E1 - The Anti-AI Designer",
+    "archetype": "The Performance Pro (Clean Sport Variant)",
+    "tone": "Energetic, Organized, Trustworthy, Modern",
+    "mission": "Create a booking experience that feels like the start of the game—exciting, clear, and professional."
+  },
+  "typography": {
+    "headings": {
+      "family": "Chivo, sans-serif",
+      "weights": ["700", "900"],
+      "usage": "All section titles, hero text, and major calls to action. Use tight tracking (-0.02em).",
+      "import_url": "https://fonts.googleapis.com/css2?family=Chivo:wght@400;700;900&family=Inter:wght@400;500;600&display=swap"
+    },
+    "body": {
+      "family": "Inter, sans-serif",
+      "weights": ["400", "500", "600"],
+      "usage": "Paragraphs, form inputs, calendar dates, and data tables."
+    }
+  },
+  "colors": {
+    "palette": {
+      "primary": {
+        "name": "Turf Green",
+        "hex": "#10B981",
+        "tailwind": "bg-emerald-500",
+        "usage": "Primary buttons, active states, success indicators."
+      },
+      "secondary": {
+        "name": "Night Sky",
+        "hex": "#0F172A",
+        "tailwind": "bg-slate-900",
+        "usage": "Headings, footer background, primary text."
+      },
+      "accent": {
+        "name": "Floodlight Amber",
+        "hex": "#F59E0B",
+        "tailwind": "bg-amber-500",
+        "usage": "Highlights, special offers, 'Book Now' accents."
+      },
+      "background": {
+        "name": "Clean Slate",
+        "hex": "#F8FAFC",
+        "tailwind": "bg-slate-50",
+        "usage": "Main page background."
+      },
+      "surface": {
+        "name": "Pure White",
+        "hex": "#FFFFFF",
+        "tailwind": "bg-white",
+        "usage": "Cards, calendar background, form containers."
+      },
+      "error": {
+        "name": "Red Card",
+        "hex": "#EF4444",
+        "tailwind": "bg-red-500",
+        "usage": "Booked slots, error messages, destructive actions."
+      }
+    },
+    "gradients": {
+      "hero_overlay": "linear-gradient(to bottom, rgba(15, 23, 42, 0.4), rgba(15, 23, 42, 0.9))"
+    }
+  },
+  "layout_strategy": {
+    "container": "max-w-7xl mx-auto px-4 sm:px-6 lg:px-8",
+    "spacing": {
+      "section_gap": "py-24",
+      "element_gap": "gap-6"
+    },
+    "grid_system": {
+      "dashboard": "grid grid-cols-1 md:grid-cols-12 gap-6",
+      "booking_page": "grid grid-cols-1 lg:grid-cols-12 gap-8"
+    }
+  },
+  "components": {
+    "buttons": {
+      "primary": "bg-emerald-500 hover:bg-emerald-600 text-white font-bold py-3 px-6 rounded-full shadow-lg hover:shadow-emerald-500/30 transition-all duration-300 transform hover:-translate-y-0.5",
+      "secondary": "bg-white text-slate-900 border-2 border-slate-200 hover:border-emerald-500 hover:text-emerald-600 font-semibold py-3 px-6 rounded-full transition-all duration-300",
+      "ghost": "text-slate-600 hover:text-emerald-600 font-medium hover:bg-emerald-50 rounded-lg px-4 py-2 transition-colors"
+    },
+    "cards": {
+      "style": "bg-white rounded-2xl border border-slate-100 shadow-sm hover:shadow-md transition-shadow duration-300",
+      "padding": "p-6 or p-8"
+    },
+    "inputs": {
+      "style": "bg-slate-50 border-slate-200 focus:border-emerald-500 focus:ring-emerald-500/20 rounded-xl h-12 px-4 transition-all"
+    },
+    "calendar": {
+      "wrapper": "p-4 bg-white rounded-2xl border border-slate-100 shadow-sm",
+      "selected_day": "bg-emerald-500 text-white hover:bg-emerald-600",
+      "today": "text-emerald-600 font-bold bg-emerald-50"
+    },
+    "time_slots": {
+      "container": "grid grid-cols-3 sm:grid-cols-4 gap-3",
+      "available": "bg-white border-2 border-slate-200 text-slate-700 hover:border-emerald-500 hover:text-emerald-600 py-3 rounded-xl font-medium transition-all",
+      "selected": "bg-emerald-500 border-2 border-emerald-500 text-white py-3 rounded-xl font-bold shadow-md transform scale-105",
+      "booked": "bg-slate-100 border-2 border-transparent text-slate-400 cursor-not-allowed py-3 rounded-xl decoration-slate-400"
+    }
+  },
+  "visual_enhancers": {
+    "shadows": {
+      "soft": "0 4px 20px -2px rgba(16, 185, 129, 0.1)",
+      "glow": "0 0 15px rgba(16, 185, 129, 0.3)"
+    },
+    "border_radius": {
+      "standard": "rounded-xl",
+      "buttons": "rounded-full"
+    },
+    "textures": "Use subtle noise overlay on the dark footer to give it a 'jersey' fabric feel if possible, otherwise keep it clean matte."
+  },
+  "image_urls": {
+    "hero_background": {
+      "url": "https://images.unsplash.com/photo-1759210720456-c9814f721479?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwxfHxmb290YmFsbCUyMGZpZWxkJTIwbmlnaHQlMjBhcnRpZmljaWFsJTIwdHVyZiUyMHNvY2NlciUyMHBsYXllcnN8ZW58MHx8fHwxNzcwODc3NzI0fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Aerial view of illuminated football field at night. Use with dark overlay for Hero section.",
+      "category": "hero"
+    },
+    "action_shot": {
+      "url": "https://images.unsplash.com/photo-1730652128205-f5e98e542786?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHwyfHxmb290YmFsbCUyMGZpZWxkJTIwbmlnaHQlMjBhcnRpZmljaWFsJTIwdHVyZiUyMHNvY2NlciUyMHBsYXllcnN8ZW58MHx8fHwxNzcwODc3NzI0fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Dynamic running shot. Use for 'Join the Game' or CTA section.",
+      "category": "content"
+    },
+    "community": {
+      "url": "https://images.unsplash.com/photo-1711812176441-59f8414cf8f6?crop=entropy&cs=srgb&fm=jpg&ixid=M3w3NTY2NzR8MHwxfHNlYXJjaHw0fHxmb290YmFsbCUyMGZpZWxkJTIwbmlnaHQlMjBhcnRpZmljaWFsJTIwdHVyZiUyMHNvY2NlciUyMHBsYXllcnN8ZW58MHx8fHwxNzcwODc3NzI0fDA&ixlib=rb-4.1.0&q=85",
+      "description": "Group of people on field. Use for Testimonials or About section.",
+      "category": "content"
+    }
+  },
+  "instructions_to_main_agent": {
+    "general": "Build a high-performance, clean booking app. Avoid clutter. Focus on the 'Booking Flow' being seamless.",
+    "landing_page": "Hero section must be immersive. Use the 'hero_background' image with a gradient overlay. The CTA 'Randevu Al' (Book Now) must be prominent.",
+    "dashboard": "Use a 'Bento Grid' layout for the user dashboard. Show 'Upcoming Matches', 'Past Games', and 'Stats' in separate cards.",
+    "booking_flow": "Split the booking into clear steps or a clean 2-column layout. Left: Calendar. Right: Time Slots. Bottom: Confirm Button.",
+    "admin_panel": "Keep it dense and functional. Use a data table for appointments. Use badges for status (Confirmed=Green, Pending=Yellow, Cancelled=Red).",
+    "auth_pages": "Simple, centered cards on a blurred background or split screen with an inspiring sports image on one side."
+  },
+  "universal_guidelines": {
+    "animations": "Use 'framer-motion' for smooth page transitions and list entry animations. Buttons should have scale-on-click effects.",
+    "accessibility": "Ensure high contrast for text. Use aria-labels for icon-only buttons.",
+    "testing": "Add 'data-testid' to all interactive elements (buttons, inputs, links)."
+  }
+}
