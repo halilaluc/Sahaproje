@@ -82,6 +82,13 @@ const DashboardScreen = ({ navigation }) => {
           </Card>
         </View>
 
+        <Card style={styles.actionCard} onPress={() => navigation.navigate('Gallery')}>
+          <Card.Content style={styles.actionContent}>
+            <Text style={styles.actionIcon}>📷</Text>
+            <Text style={styles.actionText}>Galeri</Text>
+          </Card.Content>
+        </Card>
+
         {upcomingAppointments.length > 0 && (
           <View style={styles.section}>
             <Text style={styles.sectionTitle}>Yaklaşan Randevular</Text>
