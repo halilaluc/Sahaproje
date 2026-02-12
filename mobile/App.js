@@ -11,6 +11,7 @@ import AuthScreen from './src/screens/AuthScreen';
 import DashboardScreen from './src/screens/DashboardScreen';
 import BookingScreen from './src/screens/BookingScreen';
 import AdminScreen from './src/screens/AdminScreen';
+import GalleryScreen from './src/screens/GalleryScreen';
 
 const Stack = createNativeStackNavigator();
 
