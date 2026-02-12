@@ -12,6 +12,7 @@ import DashboardScreen from './src/screens/DashboardScreen';
 import BookingScreen from './src/screens/BookingScreen';
 import AdminScreen from './src/screens/AdminScreen';
 import GalleryScreen from './src/screens/GalleryScreen';
+import LiveCameraScreen from './src/screens/LiveCameraScreen';
 
 const Stack = createNativeStackNavigator();
 
