@@ -48,6 +48,7 @@ function App() {
           <Route path="/auth" element={user ? <Navigate to="/dashboard" /> : <AuthPage onLogin={login} />} />
           <Route path="/dashboard" element={user ? <Dashboard user={user} onLogout={logout} /> : <Navigate to="/auth" />} />
           <Route path="/booking" element={user ? <BookingPage user={user} onLogout={logout} /> : <Navigate to="/auth" />} />
+          <Route path="/gallery" element={user ? <GalleryPage user={user} onLogout={logout} /> : <Navigate to="/auth" />} />
           <Route path="/admin" element={user && user.role === 'admin' ? <AdminPanel user={user} onLogout={logout} /> : <Navigate to="/dashboard" />} />
         </Routes>
       </BrowserRouter>
