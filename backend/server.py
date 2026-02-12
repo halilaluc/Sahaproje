@@ -333,6 +333,18 @@ async def create_appointment(appointment_input: AppointmentCreate, current_user:
     
     await db.appointments.insert_one(appointment_doc)
     
+    # Send confirmation email (non-blocking)
+    email_html = generate_appointment_email(
+        user_name=f"{current_user.first_name} {current_user.last_name}",
+        date=appointment_input.date,
+        time=appointment_input.time
+    )
+    asyncio.create_task(send_email_async(
+        recipient_email=current_user.email,
+        subject=f"Randevu Onayı - {appointment_input.date} {appointment_input.time}",
+        html_content=email_html
+    ))
+    
     return appointment
 
 
