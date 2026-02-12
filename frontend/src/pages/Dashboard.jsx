@@ -138,18 +138,33 @@ const Dashboard = ({ user, onLogout }) => {
         </div>
 
         {/* Gallery Button */}
-        <button
-          onClick={() => navigate('/gallery')}
-          className="w-full bg-white rounded-2xl border border-slate-100 shadow-sm p-6 mb-12 hover:shadow-md transition-shadow duration-300 flex items-center gap-4"
-        >
-          <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
-            <span className="text-2xl">📷</span>
-          </div>
-          <div className="text-left">
-            <p className="text-lg font-bold text-slate-900">Galeri</p>
-            <p className="text-sm text-slate-600">Halı saha fotoğraflarını görüntüle</p>
-          </div>
-        </button>
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 mb-12">
+          <button
+            onClick={() => navigate('/gallery')}
+            className="w-full bg-white rounded-2xl border border-slate-100 shadow-sm p-6 hover:shadow-md transition-shadow duration-300 flex items-center gap-4"
+          >
+            <div className="w-12 h-12 bg-blue-100 rounded-xl flex items-center justify-center">
+              <span className="text-2xl">📷</span>
+            </div>
+            <div className="text-left">
+              <p className="text-lg font-bold text-slate-900">Galeri</p>
+              <p className="text-sm text-slate-600">Halı saha fotoğraflarını görüntüle ve indir</p>
+            </div>
+          </button>
+
+          <button
+            onClick={() => navigate('/live-camera')}
+            className="w-full bg-white rounded-2xl border border-slate-100 shadow-sm p-6 hover:shadow-md transition-shadow duration-300 flex items-center gap-4"
+          >
+            <div className="w-12 h-12 bg-red-100 rounded-xl flex items-center justify-center">
+              <span className="text-2xl">📹</span>
+            </div>
+            <div className="text-left">
+              <p className="text-lg font-bold text-slate-900">Canlı Kameralar</p>
+              <p className="text-sm text-slate-600">4 UNV kamera ile canlı görüntü izle</p>
+            </div>
+          </button>
+        </div>
 
         {/* Upcoming Appointments */}
         {upcomingAppointments.length > 0 && (
