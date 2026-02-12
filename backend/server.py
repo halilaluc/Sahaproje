@@ -135,6 +135,124 @@ async def get_current_user(credentials: HTTPAuthorizationCredentials = Depends(s
     return User(**user_doc)
 
 
+# ============= Email Helpers =============
+async def send_email_async(recipient_email: str, subject: str, html_content: str):
+    """Send email using Resend API (non-blocking)"""
+    if not RESEND_API_KEY:
+        logger.warning(f"Email not sent to {recipient_email}: RESEND_API_KEY not configured")
+        return {"status": "skipped", "message": "Email service not configured"}
+    
+    params = {
+        "from": SENDER_EMAIL,
+        "to": [recipient_email],
+        "subject": subject,
+        "html": html_content
+    }
+    
+    try:
+        email = await asyncio.to_thread(resend.Emails.send, params)
+        logger.info(f"Email sent to {recipient_email}: {email.get('id')}")
+        return {"status": "success", "email_id": email.get("id")}
+    except Exception as e:
+        logger.error(f"Failed to send email to {recipient_email}: {str(e)}")
+        return {"status": "error", "message": str(e)}
+
+
+def generate_appointment_email(user_name: str, date: str, time: str) -> str:
+    """Generate HTML email template for appointment confirmation"""
+    from datetime import datetime as dt
+    from datetime import timezone
+    
+    # Parse date for better formatting
+    try:
+        date_obj = dt.strptime(date, '%Y-%m-%d')
+        formatted_date = date_obj.strftime('%d %B %Y')
+        day_name = ['Pazartesi', 'Salı', 'Çarşamba', 'Perşembe', 'Cuma', 'Cumartesi', 'Pazar'][date_obj.weekday()]
+    except:
+        formatted_date = date
+        day_name = ""
+    
+    html = f"""
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    </head>
+    <body style="margin: 0; padding: 0; font-family: 'Inter', Arial, sans-serif; background-color: #f8fafc;">
+        <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f8fafc; padding: 40px 0;">
+            <tr>
+                <td align="center">
+                    <table width="600" cellpadding="0" cellspacing="0" style="background-color: #ffffff; border-radius: 16px; overflow: hidden; box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);">
+                        <!-- Header -->
+                        <tr>
+                            <td style="background-color: #10B981; padding: 40px 30px; text-align: center;">
+                                <h1 style="margin: 0; color: #ffffff; font-size: 28px; font-weight: bold;">✓ Randevunuz Onaylandı</h1>
+                            </td>
+                        </tr>
+                        
+                        <!-- Content -->
+                        <tr>
+                            <td style="padding: 40px 30px;">
+                                <p style="margin: 0 0 20px 0; color: #334155; font-size: 16px; line-height: 1.6;">
+                                    Merhaba <strong>{user_name}</strong>,
+                                </p>
+                                <p style="margin: 0 0 30px 0; color: #334155; font-size: 16px; line-height: 1.6;">
+                                    Halı saha randevunuz başarıyla oluşturuldu. Randevu detaylarınız aşağıdadır:
+                                </p>
+                                
+                                <!-- Appointment Details -->
+                                <table width="100%" cellpadding="0" cellspacing="0" style="background-color: #f1f5f9; border-radius: 12px; padding: 30px; margin-bottom: 30px;">
+                                    <tr>
+                                        <td>
+                                            <table width="100%" cellpadding="8" cellspacing="0">
+                                                <tr>
+                                                    <td style="color: #64748b; font-size: 14px; padding: 8px 0;">📅 Tarih:</td>
+                                                    <td style="color: #0f172a; font-size: 16px; font-weight: bold; text-align: right; padding: 8px 0;">
+                                                        {formatted_date}<br>
+                                                        <span style="font-size: 14px; font-weight: normal; color: #64748b;">{day_name}</span>
+                                                    </td>
+                                                </tr>
+                                                <tr>
+                                                    <td style="color: #64748b; font-size: 14px; padding: 8px 0;">🕐 Saat:</td>
+                                                    <td style="color: #0f172a; font-size: 16px; font-weight: bold; text-align: right; padding: 8px 0;">{time}</td>
+                                                </tr>
+                                            </table>
+                                        </td>
+                                    </tr>
+                                </table>
+                                
+                                <p style="margin: 0 0 20px 0; color: #334155; font-size: 14px; line-height: 1.6;">
+                                    Randevunuzu dashboard'unuzdan görüntüleyebilir ve gerekirse iptal edebilirsiniz.
+                                </p>
+                                
+                                <p style="margin: 0; color: #64748b; font-size: 13px; line-height: 1.6;">
+                                    <em>Lütfen randevu saatinizden 10 dakika önce sahada olunuz.</em>
+                                </p>
+                            </td>
+                        </tr>
+                        
+                        <!-- Footer -->
+                        <tr>
+                            <td style="background-color: #f8fafc; padding: 30px; text-align: center; border-top: 1px solid #e2e8f0;">
+                                <p style="margin: 0 0 10px 0; color: #64748b; font-size: 13px;">
+                                    İyi oyunlar dileriz! ⚽
+                                </p>
+                                <p style="margin: 0; color: #94a3b8; font-size: 12px;">
+                                    © 2024 Halı Saha Randevu. Tüm hakları saklıdır.
+                                </p>
+                            </td>
+                        </tr>
+                    </table>
+                </td>
+            </tr>
+        </table>
+    </body>
+    </html>
+    """
+    return html
+
+
 # ============= Auth Routes =============
 @api_router.post("/auth/register", response_model=Token)
 async def register(user_input: UserCreate):
