@@ -284,6 +284,14 @@ const styles = StyleSheet.create({
     fontWeight: 'bold',
     color: 'white',
   },
+  actionTextContainer: {
+    flex: 1,
+  },
+  actionSubtext: {
+    fontSize: 13,
+    color: 'rgba(255,255,255,0.8)',
+    marginTop: 2,
+  },
 });
 
 export default DashboardScreen;
