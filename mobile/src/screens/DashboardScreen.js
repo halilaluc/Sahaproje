@@ -254,6 +254,23 @@ const styles = StyleSheet.create({
     bottom: 0,
     backgroundColor: '#10B981',
   },
+  actionCard: {
+    marginBottom: 20,
+    backgroundColor: '#10B981',
+  },
+  actionContent: {
+    flexDirection: 'row',
+    alignItems: 'center',
+    gap: 12,
+  },
+  actionIcon: {
+    fontSize: 24,
+  },
+  actionText: {
+    fontSize: 18,
+    fontWeight: 'bold',
+    color: 'white',
+  },
 });
 
 export default DashboardScreen;
