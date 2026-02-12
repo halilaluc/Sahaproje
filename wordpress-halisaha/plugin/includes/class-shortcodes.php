@@ -46,4 +46,10 @@ class HSR_Shortcodes {
         include HSR_PLUGIN_DIR . 'templates/admin-appointments.php';
         return ob_get_clean();
     }
+    
+    public function gallery($atts) {
+        ob_start();
+        include HSR_PLUGIN_DIR . 'templates/gallery.php';
+        return ob_get_clean();
+    }
 }
